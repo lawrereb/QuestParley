@@ -14,12 +14,41 @@ local function Enabled()
     return ParleyDB and ParleyDB.enabled
 end
 
-local function Start(builder, ...)
-    if not Enabled() then
+-- If Parley errors, Blizzard's window is already switched off and the player would get
+-- nothing. Hand dialogs back to Blizzard for the rest of the session instead.
+local failed = false
+
+local function Fail(err)
+    failed = true
+    ns.SetBlizzardDialogsEnabled(true)
+    Panel:Hide()
+    print("|cffff5555Parley hit an error, so Blizzard's quest windows are back until you /reload. Talk to the NPC again.|r")
+    geterrorhandler()(err)
+end
+
+local function WithStack(err)
+    return tostring(err) .. "\n" .. debugstack(2)
+end
+
+-- Runs Parley code that drives the panel; on error, falls back to Blizzard's windows.
+function ns.Run(fn)
+    if failed then
+        return
+    end
+    local ok, result = xpcall(fn, WithStack)
+    if not ok then
+        Fail(result)
+        return
+    end
+    return result
+end
+
+local function Start(builder)
+    if not Enabled() or failed then
         return
     end
     Panel.endToken = nil
-    return builder(...)
+    return ns.Run(builder)
 end
 
 function events:ADDON_LOADED(name)
@@ -76,7 +105,7 @@ end
 
 function events:QUEST_ITEM_UPDATE()
     if Panel:IsShown() and Convo.refresh and not Panel.waiting then
-        Convo.refresh()
+        ns.Run(Convo.refresh)
     end
 end
 

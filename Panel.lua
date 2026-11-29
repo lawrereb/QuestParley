@@ -6,6 +6,10 @@ local MODEL_SIZE = 150
 local COLUMN_X = PAD + MODEL_SIZE + 16
 local COLUMN_WIDTH = PANEL_WIDTH - COLUMN_X - 20
 local REPLY_HEIGHT = 24
+-- Fixed, never measured: in instances UnitName is secret, and a font string holding secret
+-- text returns secret sizes to anything that measures it or anchors to it.
+local NAME_HEIGHT = 20
+local NAME_WIDTH = COLUMN_WIDTH - 200
 local REWARD_SIZE = 30
 local TYPE_CPS = 70          -- Blizzard's QUEST_DESCRIPTION_GRADIENT_CPS
 local GRADIENT_LENGTH = 30   -- Blizzard's QUEST_DESCRIPTION_GRADIENT_LENGTH
@@ -56,14 +60,17 @@ bookIcon:SetTexture("Interface\\QuestFrame\\UI-QuestLog-BookIcon")
 
 local nameText = Panel:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
 nameText:SetPoint("TOPLEFT", COLUMN_X, -PAD - 2)
+nameText:SetSize(NAME_WIDTH, NAME_HEIGHT)
 nameText:SetJustifyH("LEFT")
+nameText:SetWordWrap(false)
 
 local titleText = Panel:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
 titleText:SetPoint("TOPRIGHT", -20, -PAD - 4)
 titleText:SetJustifyH("RIGHT")
 
 local lineText = Panel:CreateFontString(nil, "OVERLAY", "GameFontHighlightMedium")
-lineText:SetPoint("TOPLEFT", nameText, "BOTTOMLEFT", 0, -10)
+-- Anchored to the panel, not the name, so a secret name can't make the line's size secret.
+lineText:SetPoint("TOPLEFT", COLUMN_X, -(PAD + 2 + NAME_HEIGHT + 10))
 lineText:SetWidth(COLUMN_WIDTH)
 lineText:SetJustifyH("LEFT")
 lineText:SetJustifyV("TOP")
@@ -257,6 +264,8 @@ model:SetScript("OnModelLoaded", function()
 end)
 
 function Panel:SetSpeaker(unit, title)
+    -- Drops the secret aspect a previous NPC's name may have left on the font string.
+    nameText:ClearText()
     self.hasUnit = unit and UnitExists(unit) or false
     if self.hasUnit then
         model:SetUnit(unit)
@@ -282,7 +291,7 @@ function Panel:Present(beat)
     replyList:SetAlpha(1)
 
     lineText:SetText(beat.text ~= "" and beat.text or ns.L.ELLIPSIS)
-    local height = nameText:GetStringHeight() + 10 + lineText:GetStringHeight()
+    local height = 2 + NAME_HEIGHT + 10 + lineText:GetStringHeight()
     height = height + LayoutRewards(beat.rewards)
     replyList:ClearAllPoints()
     replyList:SetPoint("TOPLEFT", rewardRow:IsShown() and rewardRow or lineText, "BOTTOMLEFT", 0, -12)
@@ -321,7 +330,7 @@ function Panel:Choose(index)
         replyList:SetAlpha(0.4)
     end
     PlaySound(SOUNDKIT.IG_MAINMENU_OPTION_CHECKBOX_ON)
-    reply.onSelect()
+    ns.Run(reply.onSelect)
 end
 
 -- The interaction ended (or is moving to another window). Wait briefly so gossip -> quest

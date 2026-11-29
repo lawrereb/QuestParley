@@ -28,6 +28,10 @@ A small World of Warcraft: Forever addon (`## Interface: 16001`) that replaces t
 
 **Why taint should stay contained:** Parley never shows, hides or calls into Blizzard's quest or gossip panels. They just never hear the events that open them. That means `ShowUIPanel` and the gamepad focus manager never run for them. Gamepad input comes through the panel's own `OnGamePadButtonDown`, not Blizzard's binding stack, which is what `SetPreferredGamepadInteractTarget` reads (the call that got blocked in AuctionLens).
 
+**In instances** NPC names are secret values (`UnitName` is `SecretWhenUnitNameIdentityRestricted`), so the name line has a fixed size and nothing is measured from it.
+
+**If Parley ever errors** while opening or advancing a conversation, it hands quest and gossip windows back to Blizzard until you `/reload` and prints a red message. Talk to the NPC again to get Blizzard's window.
+
 **In combat** the panel can't capture keys (`SetPropagateKeyboardInput` is restricted), so keys go to the game as normal and you answer with the mouse.
 
 ## Not yet verified in game
