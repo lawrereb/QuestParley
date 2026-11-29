@@ -7,7 +7,7 @@ A small World of Warcraft: Forever addon (`## Interface: 16001`) that replaces t
 - **Talk to any NPC.** A panel opens across the lower third of the screen with the NPC's 3D portrait, their name, and their line typing out. The world stays visible and you can keep moving.
 - **Quest text is split into lines**, one paragraph at a time (long paragraphs split between sentences). Answer "Go on." to hear the next line, "Just tell me what you need." to skip to the objectives, or "Not now." to leave.
 - **Accepting:** after the story you ask "What do you need me to do?" and the NPC gives the objectives, with the rewards shown underneath. "I'll do it." accepts the quest. PvP-flagging quests say so in the reply.
-- **Turning in:** "I have what you asked for." hands the quest in. If there's a reward choice, each item is its own reply ("I'll take Wolfhide Boots."). Hover an item for its tooltip. Quests that cost money show the cost in the reply.
+- **Turning in:** "I have what you asked for." hands the quest in. If there's a reward choice, each item is its own reply ("I'll take Wolfhide Boots."). The selected choice's tooltip, with your equipped item beside it, shows above the panel as you move through them with the D-pad, arrow keys or mouse. Hover any icon in the reward row for its tooltip. Quests that cost money show the cost in the reply.
 - **Gossip and multi-quest NPCs** list their quests and options as replies, with Blizzard's own icons. "Farewell." ends the conversation.
 - **Controls:**
   - Gamepad: D-pad up/down to choose, A to answer, B to leave.
