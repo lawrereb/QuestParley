@@ -22,6 +22,7 @@ end
 local function Paged(text, finalBeat, pageReplies)
     local pages = ns.Paginate(text)
     local page = 1
+    local goOn = ns.Varied(L.GO_ON)
     local show
     show = function()
         if page >= #pages then
@@ -30,7 +31,7 @@ local function Paged(text, finalBeat, pageReplies)
             Panel:Present(beat)
             return
         end
-        local replies = { Reply("more", L.GO_ON, function()
+        local replies = { Reply("more", goOn(page), function()
             page = page + 1
             show()
         end) }
@@ -114,6 +115,7 @@ function Convo.Detail()
 
     local pages = ns.Paginate(GetQuestText())
     local page = 1
+    local goOn, whatNeed = ns.Varied(L.GO_ON), ns.Varied(L.WHAT_NEED)
     local function ShowPage()
         if page > #pages then
             ShowObjectives()
@@ -121,7 +123,7 @@ function Convo.Detail()
         end
         local last = page == #pages
         local replies = {
-            Reply("more", last and L.WHAT_NEED or L.GO_ON, function()
+            Reply("more", last and whatNeed(1) or goOn(page), function()
                 page = page + 1
                 ShowPage()
             end),

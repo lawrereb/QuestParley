@@ -43,6 +43,13 @@ function ns.Run(fn)
     return result
 end
 
+-- Closes the conversation and the NPC interaction behind it.
+local function Dismiss()
+    if Panel:IsShown() then
+        Panel:Close()
+    end
+end
+
 local function Start(builder)
     if not Enabled() or failed then
         return
@@ -75,9 +82,30 @@ function events:PLAYER_REGEN_ENABLED()
 end
 
 -- Lockdown starts after this event, so it's the last chance to stop blocking keys.
+-- Combat ends the conversation, as if you'd said goodbye.
 function events:PLAYER_REGEN_DISABLED()
     Panel:ReleaseKeyboard()
+    Dismiss()
 end
+
+-- Something else takes over: another NPC window (vendor, trainer, flight map, mail, ...),
+-- a cinematic, death or a loading screen. Blizzard's quest and gossip windows close in
+-- these cases too (the new panel pushes them out), so Parley ends the interaction the same way.
+local OWN_INTERACTIONS = {
+    [Enum.PlayerInteractionType.Gossip] = true,
+    [Enum.PlayerInteractionType.QuestGiver] = true,
+}
+
+function events:PLAYER_INTERACTION_MANAGER_FRAME_SHOW(interactionType)
+    if not OWN_INTERACTIONS[interactionType] then
+        Dismiss()
+    end
+end
+
+events.CINEMATIC_START = Dismiss
+events.PLAY_MOVIE = Dismiss
+events.PLAYER_DEAD = Dismiss
+events.LOADING_SCREEN_ENABLED = Dismiss
 
 function events:QUEST_GREETING()
     Start(Convo.Greeting)
@@ -126,6 +154,8 @@ end
 
 for _, event in ipairs({
     "ADDON_LOADED", "PLAYER_REGEN_DISABLED",
+    "PLAYER_INTERACTION_MANAGER_FRAME_SHOW", "CINEMATIC_START", "PLAY_MOVIE", "PLAYER_DEAD",
+    "LOADING_SCREEN_ENABLED",
     "QUEST_GREETING", "QUEST_DETAIL", "QUEST_PROGRESS", "QUEST_COMPLETE", "QUEST_FINISHED", "QUEST_ITEM_UPDATE",
     "GOSSIP_SHOW", "GOSSIP_CLOSED",
 }) do

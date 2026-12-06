@@ -5,7 +5,7 @@ A small World of Warcraft: Forever addon (`## Interface: 16001`) that replaces t
 ## Using it
 
 - **Talk to any NPC.** A panel opens across the lower third of the screen with the NPC's 3D portrait, their name, and their line typing out. The world stays visible and you can keep moving.
-- **Quest text is split into lines**, one paragraph at a time (long paragraphs split between sentences). Answer "Go on." to hear the next line, "Just tell me what you need." to skip to the objectives, or "Not now." to leave.
+- **Quest text is split into lines**, one paragraph at a time (long paragraphs split between sentences). Answer "Go on." (or one of several variations, like "I'm listening." or "And then?") to hear the next line, "Just tell me what you need." to skip to the objectives, or "Not now." to leave.
 - **Accepting:** after the story you ask "What do you need me to do?" and the NPC gives the objectives, with the rewards shown underneath. "I'll do it." accepts the quest. PvP-flagging quests say so in the reply.
 - **Turning in:** "I have what you asked for." hands the quest in. If there's a reward choice, each item is its own reply ("I'll take Wolfhide Boots."). The selected choice's tooltip, with your equipped item beside it, shows above the panel as you move through them with the D-pad, arrow keys or mouse. Hover any icon in the reward row for its tooltip. Quests that cost money show the cost in the reply.
 - **Gossip and multi-quest NPCs** list their quests and options as replies, with Blizzard's own icons. "Farewell." ends the conversation.
@@ -14,6 +14,7 @@ A small World of Warcraft: Forever addon (`## Interface: 16001`) that replaces t
   - Keyboard: 1-9 to answer directly, up/down plus Space or Enter, Esc to leave.
   - Mouse: click a reply.
   - Pressing answer while a line is still typing finishes the line first. The typing follows Blizzard's "Instant Quest Text" setting.
+- **It gets out of the way:** entering combat, opening another NPC window (vendor, trainer, flight master, mailbox, ...), a cinematic, dying or a loading screen closes the conversation and ends the NPC interaction, as Blizzard's windows do.
 - `/parley off` brings back Blizzard's windows, `/parley on` returns to Parley. The setting is saved.
 
 ## How it works
@@ -32,7 +33,7 @@ A small World of Warcraft: Forever addon (`## Interface: 16001`) that replaces t
 
 **If Parley ever errors** while opening or advancing a conversation, it hands quest and gossip windows back to Blizzard until you `/reload` and prints a red message. Talk to the NPC again to get Blizzard's window.
 
-**In combat** the panel can't capture keys (`SetPropagateKeyboardInput` is restricted), so keys go to the game as normal and you answer with the mouse.
+**In combat** the conversation closes when combat starts. If you talk to an NPC while already in combat, the panel can't capture keys (`SetPropagateKeyboardInput` is restricted), so keys go to the game as normal and you answer with the mouse.
 
 ## Not yet verified in game
 
@@ -44,6 +45,7 @@ Everything was checked against Blizzard's Forever UI source and API dumps (names
 4. Gossip → quest transitions (pick a quest from a gossip NPC) stay in one panel without flicker.
 5. Item-started quests (from a looted item) and auto-accepted quests open in the panel, and accepting works. Blizzard would normally put these in the objective tracker as a pop-up; Parley shows them right away instead.
 6. Reward choice, quests that cost money, and multi-quest greeting NPCs.
+7. Pulling a mob mid-conversation closes the panel with no error. Picking a vendor or flight option from gossip closes the panel as the new window opens.
 
 ## Install
 

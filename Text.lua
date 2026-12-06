@@ -2,8 +2,23 @@ local addonName, ns = ...
 
 -- What your character says. Written in first person, like Guild Wars 2's replies.
 ns.L = {
-    GO_ON = "Go on.",
-    WHAT_NEED = "What do you need me to do?",
+    -- Lists: one line is picked at random each time, never the same one twice in a row.
+    GO_ON = {
+        "Go on.",
+        "I'm listening.",
+        "And then?",
+        "Tell me more.",
+        "Continue.",
+        "Please, go on.",
+        "I see.",
+        "Keep going.",
+    },
+    WHAT_NEED = {
+        "What do you need me to do?",
+        "How can I help?",
+        "What would you have me do?",
+        "So what needs doing?",
+    },
     SKIP = "Just tell me what you need.",
     ACCEPT = "I'll do it.",
     ACCEPT_PVP = "I'll do it. |cffff5555(flags you for PvP)|r",
@@ -18,6 +33,23 @@ ns.L = {
     FAREWELL = "Farewell.",
     ELLIPSIS = "...",
 }
+
+-- Returns pick(key): a random line from the list for each key, remembered so a refresh of
+-- the same page keeps its wording, and never the same line as the previous pick.
+function ns.Varied(lines)
+    local chosen, last = {}, nil
+    return function(key)
+        if not chosen[key] then
+            local line
+            repeat
+                line = lines[math.random(#lines)]
+            until line ~= last or #lines == 1
+            chosen[key] = line
+            last = line
+        end
+        return chosen[key]
+    end
+end
 
 -- About two or three sentences: long enough to read as one spoken line.
 local MAX_PAGE_CHARS = 230
