@@ -148,17 +148,57 @@ end
 
 -- Quest turn-in: "do you have it?" ----------------------------------------------------
 
+-- Objective types that mean killing something. "progressbar" is the only type string in
+-- Blizzard's source; "monster" and "player" are the long-standing values, unverified on Forever.
+local KILL_OBJECTIVES = { monster = true, player = true }
+
+local function QuestObjectives()
+    local questID = GetQuestID()
+    if not questID or questID == 0 then
+        return {}
+    end
+    -- Cosmetic only, so a failure here shouldn't hand dialogs back to Blizzard.
+    local ok, objectives = pcall(C_QuestLog.GetQuestObjectives, questID)
+    return ok and objectives or {}
+end
+
+-- What the quest asked for, to pick the wording of the turn-in replies.
+local function TurnInKind()
+    local items = GetNumQuestItems() > 0 or GetNumQuestCurrencies() > 0
+    local kills = false
+    for _, objective in ipairs(QuestObjectives()) do
+        if KILL_OBJECTIVES[objective.type] then
+            kills = true
+        elseif objective.type == "item" then
+            items = true
+        end
+    end
+    if kills and items then
+        return "killAndItems"
+    elseif items then
+        return "items"
+    elseif kills then
+        return "kill"
+    elseif (GetQuestMoneyToGet() or 0) > 0 then
+        return "money"
+    end
+    return "task"
+end
+
 function Convo.Progress()
     Panel:SetSpeaker("questnpc", GetTitleText())
     Panel.onClose = CloseQuestInteraction
+    local kind = TurnInKind()
+    -- Picked once, so a refresh (item data arriving) keeps the same wording.
+    local handIn, comeBack = ns.Varied(L.HAND_IN[kind])(1), ns.Varied(L.COME_BACK[kind])(1)
     Paged(GetProgressText(), function()
         local replies = {}
         if IsQuestCompletable() then
-            table.insert(replies, Reply("accept", L.HAND_IN, CompleteQuest, true))
+            table.insert(replies, Reply("accept", handIn, CompleteQuest, true))
         end
-        table.insert(replies, EndQuestReply(L.COME_BACK))
+        table.insert(replies, EndQuestReply(comeBack))
         return { rewards = RequiredItems(), replies = replies }
-    end, { EndQuestReply(L.COME_BACK) })
+    end, { EndQuestReply(comeBack) })
 end
 
 -- Quest turn-in: rewards --------------------------------------------------------------

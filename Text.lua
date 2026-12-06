@@ -24,8 +24,45 @@ ns.L = {
     ACCEPT_PVP = "I'll do it. |cffff5555(flags you for PvP)|r",
     UNDERSTOOD = "Understood.",
     DECLINE = "Not now.",
-    HAND_IN = "I have what you asked for.",
-    COME_BACK = "I'll come back when it's done.",
+    -- Turning in, by what the quest asked for (see TurnInKind in Conversations.lua).
+    HAND_IN = {
+        items = {
+            "I have what you asked for.",
+            "Here, I've brought them.",
+            "I've got them right here.",
+            "Everything you asked for.",
+        },
+        kill = {
+            "It's done. They're dead.",
+            "They won't trouble anyone again.",
+            "The deed is done.",
+            "I dealt with them.",
+        },
+        killAndItems = {
+            "It's done, and I've brought what you wanted.",
+            "They're dead. And here's what you asked for.",
+            "Done. I brought proof, too.",
+        },
+        money = {
+            "Here's the coin.",
+            "I have the money.",
+            "Here. Count it if you like.",
+        },
+        task = {
+            "It's done.",
+            "Done, just as you asked.",
+            "I've seen to it.",
+            "That's taken care of.",
+        },
+    },
+    -- Leaving before it's finished, by the same kinds.
+    COME_BACK = {
+        items = { "I'll gather the rest.", "I don't have them all yet.", "I'll be back with the rest." },
+        kill = { "I'm not finished with them yet.", "There are more to deal with.", "I'll finish the job." },
+        killAndItems = { "I'm not done out there yet.", "I'll finish the job." },
+        money = { "I don't have enough yet.", "I'll come back with the coin." },
+        task = { "I'll come back when it's done.", "Not done yet.", "I'm still working on it." },
+    },
     THANKS = "Thank you.",
     TAKE = "I'll take %s.",
     COSTS = "%s |cffaaaaaa(costs %s)|r",
