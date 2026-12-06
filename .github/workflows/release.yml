@@ -1,5 +1,5 @@
-# Push a tag (e.g. v0.2.0) to build Parley's zip and upload it to CurseForge.
-# Needs the repo secret CF_API_TOKEN, and ## X-Curse-Project-ID in Parley.toc.
+# Push a tag (e.g. v0.2.0) to build Quest Parley's zip and upload it to CurseForge.
+# Needs the repo secret CF_API_TOKEN, and ## X-Curse-Project-ID in QuestParley.toc.
 name: Package and release
 
 on:

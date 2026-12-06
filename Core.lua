@@ -11,10 +11,10 @@ events:SetScript("OnEvent", function(self, event, ...)
 end)
 
 local function Enabled()
-    return ParleyDB and ParleyDB.enabled
+    return QuestParleyDB and QuestParleyDB.enabled
 end
 
--- If Parley errors, Blizzard's window is already switched off and the player would get
+-- If Quest Parley errors, Blizzard's window is already switched off and the player would get
 -- nothing. Hand dialogs back to Blizzard for the rest of the session instead.
 local failed = false
 
@@ -22,7 +22,7 @@ local function Fail(err)
     failed = true
     ns.SetBlizzardDialogsEnabled(true)
     Panel:Hide()
-    print("|cffff5555Parley hit an error, so Blizzard's quest windows are back until you /reload. Talk to the NPC again.|r")
+    print("|cffff5555Quest Parley hit an error, so Blizzard's quest windows are back until you /reload. Talk to the NPC again.|r")
     geterrorhandler()(err)
 end
 
@@ -30,7 +30,7 @@ local function WithStack(err)
     return tostring(err) .. "\n" .. debugstack(2)
 end
 
--- Runs Parley code that drives the panel; on error, falls back to Blizzard's windows.
+-- Runs Quest Parley code that drives the panel; on error, falls back to Blizzard's windows.
 function ns.Run(fn)
     if failed then
         return
@@ -62,11 +62,11 @@ function events:ADDON_LOADED(name)
     if name ~= addonName then
         return
     end
-    ParleyDB = ParleyDB or {}
-    if ParleyDB.enabled == nil then
-        ParleyDB.enabled = true
+    QuestParleyDB = QuestParleyDB or {}
+    if QuestParleyDB.enabled == nil then
+        QuestParleyDB.enabled = true
     end
-    if ParleyDB.enabled then
+    if QuestParleyDB.enabled then
         ns.SetBlizzardDialogsEnabled(false)
     end
     if not Panel:EnableInput() then
@@ -90,7 +90,7 @@ end
 
 -- Something else takes over: another NPC window (vendor, trainer, flight map, mail, ...),
 -- a cinematic, death or a loading screen. Blizzard's quest and gossip windows close in
--- these cases too (the new panel pushes them out), so Parley ends the interaction the same way.
+-- these cases too (the new panel pushes them out), so Quest Parley ends the interaction the same way.
 local OWN_INTERACTIONS = {
     [Enum.PlayerInteractionType.Gossip] = true,
     [Enum.PlayerInteractionType.QuestGiver] = true,
@@ -162,17 +162,18 @@ for _, event in ipairs({
     events:RegisterEvent(event)
 end
 
-SLASH_PARLEY1 = "/parley"
-SlashCmdList.PARLEY = function(msg)
+SLASH_QUESTPARLEY1 = "/qp"
+SLASH_QUESTPARLEY2 = "/questparley"
+SlashCmdList.QUESTPARLEY = function(msg)
     msg = strtrim(msg or ""):lower()
     if msg == "on" or msg == "off" then
-        ParleyDB.enabled = msg == "on"
-        ns.SetBlizzardDialogsEnabled(not ParleyDB.enabled)
-        if not ParleyDB.enabled and Panel:IsShown() then
+        QuestParleyDB.enabled = msg == "on"
+        ns.SetBlizzardDialogsEnabled(not QuestParleyDB.enabled)
+        if not QuestParleyDB.enabled and Panel:IsShown() then
             Panel:Close()
         end
-        print("Parley: " .. (ParleyDB.enabled and "on" or "off (Blizzard's quest and gossip windows are back)"))
+        print("Quest Parley: " .. (QuestParleyDB.enabled and "on" or "off (Blizzard's quest and gossip windows are back)"))
     else
-        print("Parley is " .. (ParleyDB.enabled and "on" or "off") .. ". /parley on | off")
+        print("Quest Parley is " .. (QuestParleyDB.enabled and "on" or "off") .. ". /qp on | off")
     end
 end

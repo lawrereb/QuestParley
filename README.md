@@ -1,4 +1,4 @@
-# Parley
+# Quest Parley
 
 A small World of Warcraft: Forever addon (`## Interface: 16001`) that replaces the quest and gossip windows with a conversation panel in the style of Guild Wars 2: the NPC speaks one line at a time, and you answer in your character's voice.
 
@@ -15,7 +15,7 @@ A small World of Warcraft: Forever addon (`## Interface: 16001`) that replaces t
   - Mouse: click a reply.
   - Pressing answer while a line is still typing finishes the line first. The typing follows Blizzard's "Instant Quest Text" setting.
 - **It gets out of the way:** entering combat, opening another NPC window (vendor, trainer, flight master, mailbox, ...), a cinematic, dying or a loading screen closes the conversation and ends the NPC interaction, as Blizzard's windows do.
-- `/parley off` brings back Blizzard's windows, `/parley on` returns to Parley. The setting is saved.
+- `/qp off` (or `/questparley off`) brings back Blizzard's windows, `/qp on` returns to Quest Parley. The setting is saved.
 
 ## How it works
 
@@ -27,11 +27,11 @@ A small World of Warcraft: Forever addon (`## Interface: 16001`) that replaces t
 | `Conversations.lua` | Turns each quest or gossip state into lines and replies, and calls the quest API directly (`AcceptQuest`, `CompleteQuest`, `GetQuestReward`, `C_GossipInfo.SelectOptionByIndex`, ...). |
 | `Core.lua` | Events, saved variables, slash command. |
 
-**Why taint should stay contained:** Parley never shows, hides or calls into Blizzard's quest or gossip panels. They just never hear the events that open them. That means `ShowUIPanel` and the gamepad focus manager never run for them. Gamepad input comes through the panel's own `OnGamePadButtonDown`, not Blizzard's binding stack, which is what `SetPreferredGamepadInteractTarget` reads.
+**Why taint should stay contained:** Quest Parley never shows, hides or calls into Blizzard's quest or gossip panels. They just never hear the events that open them. That means `ShowUIPanel` and the gamepad focus manager never run for them. Gamepad input comes through the panel's own `OnGamePadButtonDown`, not Blizzard's binding stack, which is what `SetPreferredGamepadInteractTarget` reads.
 
 **In instances** NPC names are secret values (`UnitName` is `SecretWhenUnitNameIdentityRestricted`), so the name line has a fixed size and nothing is measured from it.
 
-**If Parley ever errors** while opening or advancing a conversation, it hands quest and gossip windows back to Blizzard until you `/reload` and prints a red message. Talk to the NPC again to get Blizzard's window.
+**If Quest Parley ever errors** while opening or advancing a conversation, it hands quest and gossip windows back to Blizzard until you `/reload` and prints a red message. Talk to the NPC again to get Blizzard's window.
 
 **In combat** the conversation closes when combat starts. If you talk to an NPC while already in combat, the panel can't capture keys (`SetPropagateKeyboardInput` is restricted), so keys go to the game as normal and you answer with the mouse.
 

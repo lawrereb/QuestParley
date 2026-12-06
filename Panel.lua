@@ -26,7 +26,7 @@ local REPLY_ATLAS = {
     activeQuest = "QuestTurnin",
 }
 
-local Panel = CreateFrame("Frame", "ParleyFrame", UIParent)
+local Panel = CreateFrame("Frame", "QuestParleyFrame", UIParent)
 ns.Panel = Panel
 Panel:SetSize(PANEL_WIDTH, MODEL_SIZE + PAD * 2)
 Panel:SetPoint("BOTTOM", UIParent, "BOTTOM", 0, 170)

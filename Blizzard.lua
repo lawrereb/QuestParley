@@ -28,7 +28,7 @@ function ns.IsCustomGossip(textureKit)
     return CustomGossipFrameManager:GetHandler(textureKit) ~= nil
 end
 
--- Rare path: runs Blizzard's handler from addon code, so that special window carries Parley's taint.
+-- Rare path: runs Blizzard's handler from addon code, so that special window carries Quest Parley's taint.
 function ns.OpenCustomGossip(textureKit)
     CustomGossipFrameManager:HandleOpenEvent(textureKit)
 end
