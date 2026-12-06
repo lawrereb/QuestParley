@@ -1,7 +1,7 @@
 ## Interface: 16001
 ## Title: Parley
 ## Notes: Quest and gossip dialog as a conversation: the NPC speaks a line at a time and you answer.
-## Version: 0.1.0
+## Version: @project-version@
 ## SavedVariables: ParleyDB
 
 Text.lua
