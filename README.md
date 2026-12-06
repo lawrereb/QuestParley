@@ -34,3 +34,9 @@ A small World of Warcraft: Forever addon (`## Interface: 16001`) that replaces t
 **If Parley ever errors** while opening or advancing a conversation, it hands quest and gossip windows back to Blizzard until you `/reload` and prints a red message. Talk to the NPC again to get Blizzard's window.
 
 **In combat** the conversation closes when combat starts. If you talk to an NPC while already in combat, the panel can't capture keys (`SetPropagateKeyboardInput` is restricted), so keys go to the game as normal and you answer with the mouse.
+
+## About
+
+MIT licensed. Built with help from Claude Code (AI); every change was reviewed and tested in game by me.
+
+Fan-made; not affiliated with or endorsed by Blizzard Entertainment.
