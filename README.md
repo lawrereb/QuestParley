@@ -2,6 +2,15 @@
 
 A small World of Warcraft: Forever addon (`## Interface: 16001`) that replaces the quest and gossip windows with a conversation panel in the style of Guild Wars 2: the NPC speaks one line at a time, and you answer in your character's voice.
 
+![Quest Parley: the NPC speaks a line at a time and you pick your reply](docs/screenshots/1-conversation.png)
+
+| | |
+|---|---|
+| ![Quest offer with objectives and rewards](docs/screenshots/2-quest-offer.png) | ![Turning in, with a reply that fits the quest](docs/screenshots/3-turn-in.png) |
+| Accepting a quest: objectives, rewards, "I'll do it." | Turning in: the reply fits what the quest asked for. |
+| ![Quest completion with rewards](docs/screenshots/4-reward.png) | ![Gossip NPC with a quest and dialogue options](docs/screenshots/5-gossip.png) |
+| Completing it, with the rewards shown. | Gossip NPCs list their quests and options as replies. |
+
 ## Using it
 
 - **Talk to any NPC.** A panel opens across the lower third of the screen with the NPC's 3D portrait, their name, and their line typing out. The world stays visible and you can keep moving.
